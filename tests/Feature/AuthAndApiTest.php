@@ -210,4 +210,30 @@ class AuthAndApiTest extends TestCase
         $response = $this->actingAs($customer)->get('/users');
         $response->assertRedirect('/dashboard');
     }
+
+    public function test_carriers_showcase_page_loads_with_four_carriers(): void
+    {
+        Carrier::create(['code' => 'AGLN', 'name' => 'AgriLian Logistics', 'transport_mode' => 'TRUCK', 'contact_email' => 'a@a.id', 'is_active' => true]);
+        Carrier::create(['code' => 'MAERSK', 'name' => 'Maersk Line', 'transport_mode' => 'VESSEL', 'contact_email' => 'm@m.com', 'is_active' => true]);
+        Carrier::create(['code' => 'GIA', 'name' => 'Garuda Indonesia', 'transport_mode' => 'AIR', 'contact_email' => 'g@g.com', 'is_active' => true]);
+        Carrier::create(['code' => 'SMDR', 'name' => 'Samudera Indonesia', 'transport_mode' => 'VESSEL', 'contact_email' => 's@s.id', 'is_active' => true]);
+
+        $response = $this->actingAs($this->admin)->get('/carriers');
+        $response->assertStatus(200);
+        $response->assertSee('AgriLian Logistics');
+        $response->assertSee('Maersk Line');
+        $response->assertSee('Garuda Indonesia');
+        $response->assertSee('Samudera Indonesia');
+    }
+
+    public function test_reports_page_accessible_and_can_export_csv(): void
+    {
+        $response = $this->actingAs($this->admin)->get('/reports');
+        $response->assertStatus(200);
+        $response->assertSee('Laporan Rekapitulasi');
+
+        $csvResponse = $this->actingAs($this->admin)->get('/reports?export=csv');
+        $csvResponse->assertStatus(200);
+        $this->assertEquals('text/csv; charset=utf-8', $csvResponse->headers->get('content-type'));
+    }
 }

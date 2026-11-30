@@ -344,23 +344,37 @@
                             <span class="text-[9px] font-mono font-bold bg-rose-500/30 text-rose-200 px-1.5 py-0.5 rounded-md border border-rose-400/40">Alert</span>
                         </a>
 
-                        <!-- 6. Armada Ekspedisi (Carriers - Matching Slide) -->
-                        <a href="{{ route('commodities.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all group {{ request()->routeIs('commodities.index') ? 'bg-gradient-to-r from-[#728156] to-[#5F6D46] text-white shadow-md shadow-black/20 border border-[#88976C]/60 font-bold' : 'text-[#CFE1B9] hover:text-white hover:bg-white/10' }}">
-                            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 {{ request()->routeIs('commodities.index') ? 'bg-white/20 text-white' : 'bg-white/5 text-[#CFE1B9] group-hover:bg-white/10 group-hover:text-white' }} transition-colors">
+                        <!-- 6. Armada Ekspedisi (4 Mitra Ekspedisi) -->
+                        <a href="{{ route('carriers.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all group {{ request()->routeIs('carriers.index') ? 'bg-gradient-to-r from-[#728156] to-[#5F6D46] text-white shadow-md shadow-black/20 border border-[#88976C]/60 font-bold' : 'text-[#CFE1B9] hover:text-white hover:bg-white/10' }}">
+                            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 {{ request()->routeIs('carriers.index') ? 'bg-white/20 text-white' : 'bg-white/5 text-[#CFE1B9] group-hover:bg-white/10 group-hover:text-white' }} transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
                             </div>
                             <span>{{ app()->getLocale() === 'en' ? 'Carriers' : 'Armada Ekspedisi' }}</span>
-                            @if(request()->routeIs('commodities.index'))
+                            @if(request()->routeIs('carriers.index'))
                                 <span class="w-1.5 h-1.5 rounded-full bg-[#E7F5DC] ml-auto animate-pulse"></span>
                             @endif
                         </a>
 
-                        <!-- 7. Laporan & Ekspor (Reports - Matching Slide) -->
-                        <a href="{{ route('shipments.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all group text-[#CFE1B9] hover:text-white hover:bg-white/10">
-                            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-white/5 text-[#CFE1B9] group-hover:bg-white/10 group-hover:text-white transition-colors">
+                        <!-- 7. Laporan & Ekspor Data -->
+                        <a href="{{ route('reports.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all group {{ request()->routeIs('reports.index') ? 'bg-gradient-to-r from-[#728156] to-[#5F6D46] text-white shadow-md shadow-black/20 border border-[#88976C]/60 font-bold' : 'text-[#CFE1B9] hover:text-white hover:bg-white/10' }}">
+                            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 {{ request()->routeIs('reports.index') ? 'bg-white/20 text-white' : 'bg-white/5 text-[#CFE1B9] group-hover:bg-white/10 group-hover:text-white' }} transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             </div>
-                            <span>{{ app()->getLocale() === 'en' ? 'Reports' : 'Laporan & Ekspor' }}</span>
+                            <span>{{ app()->getLocale() === 'en' ? 'Reports & Export' : 'Laporan & Ekspor' }}</span>
+                            @if(request()->routeIs('reports.index'))
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#E7F5DC] ml-auto animate-pulse"></span>
+                            @endif
+                        </a>
+
+                        <!-- 8. Katalog Komoditas -->
+                        <a href="{{ route('commodities.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all group {{ request()->routeIs('commodities.index') ? 'bg-gradient-to-r from-[#728156] to-[#5F6D46] text-white shadow-md shadow-black/20 border border-[#88976C]/60 font-bold' : 'text-[#CFE1B9] hover:text-white hover:bg-white/10' }}">
+                            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 {{ request()->routeIs('commodities.index') ? 'bg-white/20 text-white' : 'bg-white/5 text-[#CFE1B9] group-hover:bg-white/10 group-hover:text-white' }} transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                            </div>
+                            <span>{{ app()->getLocale() === 'en' ? 'Commodities' : 'Komoditas Unggulan' }}</span>
+                            @if(request()->routeIs('commodities.index'))
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#E7F5DC] ml-auto animate-pulse"></span>
+                            @endif
                         </a>
 
                         <!-- 8. Khusus Administrator: Manajemen Staf & Otorisasi -->

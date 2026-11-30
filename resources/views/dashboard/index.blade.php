@@ -578,10 +578,10 @@
                 </a>
 
                 <!-- Export Button (Matching Slide TV Specs) -->
-                <a href="{{ route('shipments.index') }}" title="{{ $isEn ? 'Export shipment data' : 'Export data pengiriman' }}"
+                <a href="{{ route('reports.index') }}" title="{{ $isEn ? 'Reports & Data Export Center' : 'Pusat Laporan & Ekspor Data' }}"
                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E7F5DC] text-slate-700 border border-[#CFE1B9] text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs active:scale-95">
                     <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                    <span>Export</span>
+                    <span>{{ $isEn ? 'Reports & Export' : 'Laporan & Ekspor' }}</span>
                 </a>
 
                 <a href="{{ route('shipments.index') }}" class="px-3.5 py-1.5 rounded-xl bg-[#E7F5DC] hover:bg-[#CFE1B9] text-[#1D2617] border border-[#B6C99B] text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs active:scale-95">
