@@ -36,7 +36,7 @@ class UserController extends Controller
         $users = $query->orderBy('id', 'desc')->paginate(12)->withQueryString();
 
         $stats = [
-            'total_staff' => User::whereIn('role', ['admin', 'operator', 'manager'])->count(),
+            'total_staff' => User::whereIn('role', ['admin', 'operator'])->count(),
             'total_operator' => User::where('role', 'operator')->count(),
             'total_admin' => User::where('role', 'admin')->count(),
             'total_customer' => User::where('role', 'customer')->count(),
@@ -57,7 +57,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email',
-            'role' => 'required|string|in:operator,admin,manager',
+            'role' => 'required|string|in:operator,admin',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -71,7 +71,6 @@ class UserController extends Controller
         $roleLabel = match($user->role) {
             'admin' => 'Administrator',
             'operator' => 'Staf Operasional Logistik',
-            'manager' => 'Manajer Operasional',
             default => 'Staf',
         };
 

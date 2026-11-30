@@ -25,8 +25,8 @@
             </h1>
             <p class="text-xs text-slate-600 mt-1">
                 {{ $isEn 
-                    ? 'Official provisioning center for internal operational staff, logistics managers, and system administrators.' 
-                    : 'Pusat penerbitan akun resmi internal untuk staf operasional logistik, manajer, dan administrator sistem.' }}
+                    ? 'Official provisioning center for internal operational staff and system administrators.' 
+                    : 'Pusat penerbitan akun resmi internal untuk staf operasional logistik dan administrator sistem.' }}
             </p>
         </div>
 
@@ -100,7 +100,6 @@
                 <option value="">{{ $isEn ? 'All Account Roles' : 'Semua Peran Akun' }}</option>
                 <option value="operator" {{ request('role') === 'operator' ? 'selected' : '' }}>{{ $isEn ? 'Logistics Operator Staff' : 'Staf Operasional Logistik' }}</option>
                 <option value="admin" {{ request('role') === 'admin' ? 'selected' : '' }}>Administrator</option>
-                <option value="manager" {{ request('role') === 'manager' ? 'selected' : '' }}>{{ $isEn ? 'Logistics Manager' : 'Manajer Operasional' }}</option>
                 <option value="customer" {{ request('role') === 'customer' ? 'selected' : '' }}>{{ $isEn ? 'Customer / Shipper' : 'Mitra Kargo (Customer)' }}</option>
             </select>
 
@@ -142,7 +141,6 @@
                                         $avatarBg = match($u->role) {
                                             'admin' => 'bg-purple-100 text-purple-800 border-purple-300',
                                             'operator' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-                                            'manager' => 'bg-blue-100 text-blue-800 border-blue-300',
                                             default => 'bg-slate-100 text-slate-700 border-slate-300',
                                         };
                                     @endphp
@@ -171,11 +169,6 @@
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                                         {{ $isEn ? 'Operations Staff' : 'Staf Operasional' }}
                                     </span>
-                                @elseif($u->role === 'manager')
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-100 text-blue-900 border border-blue-200 uppercase font-mono">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                                        {{ $isEn ? 'Manager' : 'Manajer Operasi' }}
-                                    </span>
                                 @else
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-200 uppercase font-mono">
                                         <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
@@ -188,8 +181,6 @@
                                     <span class="font-semibold text-purple-950">Akses Penuh: Pengguna, Kargo, Sistem & Log</span>
                                 @elseif($u->role === 'operator')
                                     <span class="text-emerald-950">Update Checkpoint, Rekam Event, Status Kargo</span>
-                                @elseif($u->role === 'manager')
-                                    <span class="text-blue-950">Monitoring Analytics, Laporan & Audit Log</span>
                                 @else
                                     <span class="text-slate-500">Pelacakan Resi Mandiri & Informasi Komoditas</span>
                                 @endif
@@ -278,7 +269,6 @@
                 <select id="staff-role" name="role" required 
                         class="w-full px-3.5 py-2.5 rounded-xl border border-[#CFE1B9] text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#728156] bg-white">
                     <option value="operator" selected>🟢 {{ $isEn ? 'Logistics Operations Staff (Update Status & Checkpoint)' : 'Staf Operasional Logistik (Hak Akses Update Checkpoint)' }}</option>
-                    <option value="manager">🔵 {{ $isEn ? 'Logistics Manager (Monitoring & Analytics)' : 'Manajer Operasional (Monitoring & Laporan)' }}</option>
                     <option value="admin">🟣 {{ $isEn ? 'Administrator (Full System Control)' : 'Administrator (Kontrol Penuh Sistem)' }}</option>
                 </select>
             </div>
