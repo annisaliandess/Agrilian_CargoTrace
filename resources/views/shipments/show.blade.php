@@ -488,11 +488,10 @@
             }
         }).setView([currentLat, currentLon], 5);
 
-        // 1. HD Vector Tiles (CartoDB Voyager Retina HD @2x: Warna Laut Biru Segar & Kontur Tajam)
-        const hdVoyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            maxZoom: 19,
-            subdomains: 'abcd',
-            attribution: '&copy; <a href="https://carto.com/">CARTO</a> &bull; OpenStreetMap'
+        // 1. Peta Jalan HD Esri ArcGIS (100% Bersih, Tajam, Tanpa Watermark, Bebas API Key)
+        const hdStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 18,
+            attribution: '&copy; Esri &bull; ArcGIS World Street Map'
         }).addTo(map);
 
         // 2. HD Satellite Tiles (Esri World Imagery: Foto Satelit Asli Beresolusi Tinggi)
@@ -503,7 +502,7 @@
 
         // Kontrol Layer Switcher (Bisa ganti antara Peta HD dan Foto Satelit Asli)
         L.control.layers({
-            "🗺️ Peta HD (Voyager)": hdVoyager,
+            "🗺️ Peta HD (Esri)": hdStreet,
             "🛰️ Satelit Asli (Esri HD)": hdSatellite
         }, null, { position: 'topright' }).addTo(map);
 
