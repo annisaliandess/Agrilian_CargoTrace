@@ -351,6 +351,24 @@ class DatabaseSeeder extends Seeder
         $events2 = [
             [
                 'location_id' => $locTakengon->id,
+                'status' => 'CREATED',
+                'event_time' => Carbon::parse('2026-11-03 09:00:00'),
+                'latitude' => 4.6293,
+                'longitude' => 96.8458,
+                'description' => 'Export booking manifest submitted for highland perishables (Avocado & Red Chili).',
+                'created_by' => $operatorGayo->id,
+            ],
+            [
+                'location_id' => $locTakengon->id,
+                'status' => 'BOOKED',
+                'event_time' => Carbon::parse('2026-11-03 14:00:00'),
+                'latitude' => 4.6293,
+                'longitude' => 96.8458,
+                'description' => 'Cold-chain refrigerated truck #AGLN-REEFER-04 booked and pre-cooled.',
+                'created_by' => $operatorGayo->id,
+            ],
+            [
+                'location_id' => $locTakengon->id,
                 'status' => 'PICKED_UP',
                 'event_time' => Carbon::parse('2026-11-04 07:00:00'),
                 'latitude' => 4.6293,
