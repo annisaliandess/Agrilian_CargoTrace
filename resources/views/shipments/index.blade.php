@@ -152,6 +152,11 @@
                                    class="px-2.5 py-1.5 rounded-xl bg-white text-slate-700 hover:text-[#1D2617] hover:bg-[#E7F5DC] border border-[#CFE1B9] text-xs font-semibold inline-block transition-all shadow-2xs active:scale-95">
                                     Radar
                                 </a>
+                                <a href="{{ route('shipments.print', $s->id) }}" target="_blank" title="{{ $isEn ? 'Print Official Export Waybill' : 'Cetak Surat Jalan Ekspor' }}" 
+                                   class="px-2.5 py-1.5 rounded-xl bg-white text-slate-700 hover:text-[#1D2617] hover:bg-[#E7F5DC] border border-[#CFE1B9] text-xs font-semibold inline-flex items-center gap-1 transition-all shadow-2xs active:scale-95">
+                                    <svg class="w-3.5 h-3.5 text-[#728156]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                    <span>{{ $isEn ? 'Print' : 'Cetak' }}</span>
+                                </a>
                                 @if(auth()->user()->isCustomer())
                                     <button type="button" onclick="openClaimModal({{ $s->id }}, '{{ $s->tracking_number }}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#FFF5F5] hover:bg-rose-50 text-rose-700 border border-rose-200 inline-flex items-center gap-1 cursor-pointer transition-all shadow-2xs active:scale-95" title="{{ $isEn ? 'Report Discrepancy / Return Claim' : 'Lapor Ketidaksesuaian Mutu / Klaim Kerusakan' }}">
                                         <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
