@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\TrackingController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes (Unified Landing Page, Tracking & Commodities Showcase)
@@ -51,4 +52,8 @@ Route::middleware('auth')->group(function () {
     // Exceptions
     Route::post('/shipments/{id}/exceptions', [ExceptionController::class, 'store'])->name('shipments.exceptions.store');
     Route::post('/exceptions/{id}/resolve', [ExceptionController::class, 'resolve'])->name('exceptions.resolve');
+
+    // Staff & User Management (Khusus Administrator)
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
 });

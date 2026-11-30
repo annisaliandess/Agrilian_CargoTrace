@@ -156,4 +156,56 @@ class AuthAndApiTest extends TestCase
         $this->actingAs($this->admin)->get("/shipments/{$shipment->id}/print")->assertStatus(200);
         $this->actingAs($this->admin)->get('/shipments/create')->assertStatus(200);
     }
+
+    public function test_public_registration_forces_customer_role_even_if_operator_submitted(): void
+    {
+        $response = $this->post('/register', [
+            'name' => 'Attempted Hacker',
+            'email' => 'hacker@agrilian.com',
+            'password' => 'secret12345',
+            'password_confirmation' => 'secret12345',
+            'role' => 'operator', // Attacker trying to register as operator
+        ]);
+
+        $response->assertRedirect('/dashboard');
+        // Must be forced to customer role!
+        $this->assertDatabaseHas('users', [
+            'email' => 'hacker@agrilian.com',
+            'role' => 'customer',
+        ]);
+    }
+
+    public function test_admin_can_access_staff_management_and_provision_operator(): void
+    {
+        // 1. Admin can access staff management view
+        $this->actingAs($this->admin)->get('/users')->assertStatus(200);
+
+        // 2. Admin can provision a new operator staff member
+        $response = $this->actingAs($this->admin)->post('/users', [
+            'name' => 'Budi Santoso (Staf Gudang)',
+            'email' => 'budi.ops@agrilian.com',
+            'role' => 'operator',
+            'password' => 'staffpass123',
+            'password_confirmation' => 'staffpass123',
+        ]);
+
+        $response->assertRedirect('/users');
+        $this->assertDatabaseHas('users', [
+            'email' => 'budi.ops@agrilian.com',
+            'role' => 'operator',
+        ]);
+    }
+
+    public function test_non_admin_cannot_access_staff_management(): void
+    {
+        $customer = User::create([
+            'name' => 'Regular Customer',
+            'email' => 'cust@agrilian.com',
+            'password' => bcrypt('password123'),
+            'role' => 'customer',
+        ]);
+
+        $response = $this->actingAs($customer)->get('/users');
+        $response->assertRedirect('/dashboard');
+    }
 }
