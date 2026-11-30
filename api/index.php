@@ -38,7 +38,7 @@ foreach ($directories as $directory) {
 $sqliteSource = __DIR__ . '/../database/database.sqlite';
 $sqliteDest = '/tmp/database.sqlite';
 if (file_exists($sqliteSource)) {
-    if (!file_exists($sqliteDest) || filesize($sqliteDest) !== filesize($sqliteSource)) {
+    if (!file_exists($sqliteDest)) {
         @copy($sqliteSource, $sqliteDest);
     }
 }

@@ -45,6 +45,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/shipments', [ShipmentController::class, 'index'])->name('shipments.index');
     Route::get('/shipments/create', [ShipmentController::class, 'create'])->name('shipments.create');
     Route::post('/shipments', [ShipmentController::class, 'store'])->name('shipments.store');
+    Route::post('/shipments/quick-customer', [ShipmentController::class, 'quickStoreCustomer'])->name('shipments.quickCustomer');
     Route::get('/shipments/{id}', [ShipmentController::class, 'show'])->name('shipments.show');
     Route::post('/shipments/{id}/status', [ShipmentController::class, 'updateStatus'])->name('shipments.status');
 

@@ -92,6 +92,44 @@ class ShipmentController extends Controller
     }
 
     /**
+     * Quick register a new customer/partner from shipment creation form.
+     */
+    public function quickStoreCustomer(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user || $user->isCustomer()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized action.',
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email',
+        ]);
+
+        $newCustomer = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'role' => 'customer',
+            'password' => \Illuminate\Support\Facades\Hash::make('password123'),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'user' => [
+                'id' => $newCustomer->id,
+                'name' => $newCustomer->name,
+                'email' => $newCustomer->email,
+            ],
+            'message' => app()->getLocale() === 'en'
+                ? 'Partner / Customer successfully created!'
+                : 'Mitra / Customer baru berhasil didaftarkan!',
+        ]);
+    }
+
+    /**
      * Store a newly created shipment.
      */
     public function store(Request $request)
