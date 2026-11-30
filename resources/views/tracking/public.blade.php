@@ -182,27 +182,40 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span class="font-medium text-stone-600">Digital Waybill</span>
                             <span>&bull;</span>
+                            <a href="{{ route('shipments.print', $shipment->id) }}" target="_blank" class="font-bold text-[#728156] hover:text-[#0B2B26] flex items-center gap-1 transition-colors">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                <span>{{ $isEn ? 'Print Waybill' : 'Cetak Resi A4' }}</span>
+                            </a>
+                            <span>&bull;</span>
                             <a href="/api/track/{{ $shipment->tracking_number }}" target="_blank" class="hover:text-amber-800 text-stone-500 underline font-mono">API JSON ↗</a>
                         </div>
                     </div>
 
-                    @if($shipment->is_delayed)
-                        <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-right">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-700">{{ $isEn ? 'Cargo Status' : 'Status Kargo' }}</span>
-                            <span class="text-xs font-bold flex items-center justify-end gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                                {{ $isEn ? 'Weather Delayed' : 'Tertunda Akibat Cuaca' }}
-                            </span>
-                        </div>
-                    @else
-                        <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-right">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">{{ $isEn ? 'Cargo Status' : 'Status Kargo' }}</span>
-                            <span class="text-xs font-bold flex items-center justify-end gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                                {{ $isEn ? 'On Track (Scheduled)' : 'Sesuai Jadwal (On Track)' }}
-                            </span>
-                        </div>
-                    @endif
+                    <div class="flex items-center gap-2">
+                        <a href="{{ route('shipments.print', $shipment->id) }}" target="_blank" 
+                           class="btn-brand-accent px-3 py-2 rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer" title="{{ $isEn ? 'Print Official Export Waybill (A4 / PDF)' : 'Cetak Surat Jalan Ekspor Resmi (A4 / PDF)' }}">
+                            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            <span>{{ $isEn ? 'Print Waybill' : 'Cetak Surat Jalan' }}</span>
+                        </a>
+
+                        @if($shipment->is_delayed)
+                            <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-right">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-700">{{ $isEn ? 'Cargo Status' : 'Status Kargo' }}</span>
+                                <span class="text-xs font-bold flex items-center justify-end gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    {{ $isEn ? 'Weather Delayed' : 'Tertunda Akibat Cuaca' }}
+                                </span>
+                            </div>
+                        @else
+                            <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-right">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">{{ $isEn ? 'Cargo Status' : 'Status Kargo' }}</span>
+                                <span class="text-xs font-bold flex items-center justify-end gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                    {{ $isEn ? 'On Track (Scheduled)' : 'Sesuai Jadwal (On Track)' }}
+                                </span>
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
 

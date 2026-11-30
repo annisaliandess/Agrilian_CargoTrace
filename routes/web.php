@@ -15,6 +15,9 @@ Route::get('/track/{tracking_number?}', [TrackingController::class, 'publicTrack
     ->middleware('throttle:60,1')
     ->name('track.public');
 
+// Cetak Surat Jalan Ekspor Resmi (A4 Multimodal Export Waybill)
+Route::get('/shipments/{id}/print', [ShipmentController::class, 'printWaybill'])->name('shipments.print');
+
 Route::get('/commodities', [DashboardController::class, 'commodities'])->name('commodities.index');
 
 // Language Switcher (ID & EN)
@@ -43,7 +46,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/shipments/create', [ShipmentController::class, 'create'])->name('shipments.create');
     Route::post('/shipments', [ShipmentController::class, 'store'])->name('shipments.store');
     Route::get('/shipments/{id}', [ShipmentController::class, 'show'])->name('shipments.show');
-    Route::get('/shipments/{id}/print', [ShipmentController::class, 'printWaybill'])->name('shipments.print');
     Route::post('/shipments/{id}/status', [ShipmentController::class, 'updateStatus'])->name('shipments.status');
 
     // Checkpoint Tracking Events
