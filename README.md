@@ -1,5 +1,5 @@
 # CargoTrace AgriLian 🌿🚢
-### Highland Agro-Export Visibility Platform
+### Highland Multimodal Agro-Logistics & Trade Visibility Platform
 
 [![CI](https://github.com/annisaliandess/Agrilian_CargoTrace/actions/workflows/laravel.yml/badge.svg)](https://github.com/annisaliandess/Agrilian_CargoTrace/actions/workflows/laravel.yml)
 [![Laravel 12](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
@@ -7,7 +7,7 @@
 [![Tailwind CSS 4](https://img.shields.io/badge/TailwindCSS-4.x-38bdf8.svg)](https://tailwindcss.com)
 [![Leaflet.js](https://img.shields.io/badge/Maps-Leaflet.js-199900.svg)](https://leafletjs.com)
 [![Sanctum API](https://img.shields.io/badge/API-Laravel_Sanctum-green.svg)](https://laravel.com/docs/sanctum)
-[![Tests Passing](https://img.shields.io/badge/Tests-18%20Passed%20(75%20Assertions)-brightgreen.svg)]()
+[![Tests Passing](https://img.shields.io/badge/Tests-23%20Passed%20(95%20Assertions)-brightgreen.svg)]()
 
 > **Final Project (UAS) - Web Programming 2**  
 > **Author:** Annisa Liandes  
@@ -67,7 +67,7 @@ For evaluation and testing convenience, the login page features a **One-Click De
 | :--- | :--- | :--- | :--- |
 | **Admin** | Annisa Liandes | `admin@agrilian.com` | `password123` |
 | **Operator** | Reza Pratama (Gayo Dispatcher) | `operator@agrilian.com` | `password123` |
-| **Customer** | Amsterdam Coffee Roasters B.V. | `buyer.amsterdam@eurocoffee.nl` | `password123` |
+| **Customer** | Amsterdam Coffee Roasters B.V. | `buyer.amsterdam@gmail.com` | `password123` |
 | **Customer** | SingaAgro Fresh Singapore | `procurement@singaagro.sg` | `password123` |
 
 ---
@@ -166,7 +166,7 @@ A pre-configured **Postman Collection v2.1** is included in the project root: [`
 * **Why Service Layer over Model Hooks?**  
   Complex multi-step actions (e.g. updating shipment status also requires recording an immutable tracking event, recalculating ETA, creating user notifications, and logging an audit trace) violate Single Responsibility if placed in models. The service layer wraps these in atomic `DB::transaction` blocks.
 * **Why OpenWeather integration?**  
-  Highland agriculture logistics in Aceh are severely affected by mountain rainfall and flash floods. By querying real-time precipitation and wind speed when a delay is reported, cargo managers can substantiate insurance claims and provide transparent updates to international buyers.
+  Highland agriculture logistics in Aceh are severely affected by mountain rainfall and flash floods. By querying real-time precipitation and wind speed when a delay is reported, logistics operators and administrators can substantiate insurance claims and provide transparent updates to international buyers.
 * **Why Leaflet over Google Maps?**  
   Leaflet.js paired with OpenStreetMap provides a lightweight, open-source mapping stack that requires zero proprietary credit card billing, loads rapidly, and delivers high precision for maritime and highway coordinates.
 
