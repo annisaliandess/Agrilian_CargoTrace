@@ -868,15 +868,36 @@
         const mapEl = document.getElementById('overview-map');
         if (!mapEl) return;
 
-        // Inisialisasi peta Leaflet
-        const map = L.map('overview-map').setView([4.0, 99.0], 5);
+        // Inisialisasi peta Leaflet dengan Gesture Handling cerdas
+        const map = L.map('overview-map', {
+            gestureHandling: true,
+            gestureHandlingOptions: {
+                text: {
+                    touch: "Gunakan 2 jari untuk menggeser peta",
+                    scroll: "Tahan Ctrl + Scroll untuk zoom peta",
+                    scrollMac: "Tahan \u2318 + Scroll untuk zoom peta"
+                }
+            }
+        }).setView([4.0, 99.0], 5);
 
-        // Menggunakan OpenStreetMap Tiles Resmi (100% Bersih, Tanpa Watermark, Tanpa API Key)
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        // 1. HD Vector Tiles (CartoDB Voyager Retina HD @2x: Warna Laut Biru Segar & Kontur Tajam)
+        const hdVoyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
             maxZoom: 19,
-            subdomains: ['a', 'b', 'c'],
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            subdomains: 'abcd',
+            attribution: '&copy; <a href="https://carto.com/">CARTO</a> &bull; OpenStreetMap'
         }).addTo(map);
+
+        // 2. HD Satellite Tiles (Esri World Imagery: Foto Satelit Asli Beresolusi Tinggi)
+        const hdSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 18,
+            attribution: '&copy; Esri World Imagery'
+        });
+
+        // Kontrol Layer Switcher (Bisa ganti antara Peta HD dan Foto Satelit Asli)
+        L.control.layers({
+            "🗺️ Peta HD (Voyager)": hdVoyager,
+            "🛰️ Satelit Asli (Esri HD)": hdSatellite
+        }, null, { position: 'topright' }).addTo(map);
 
         const locations = @json($locations);
         const markers = [];
