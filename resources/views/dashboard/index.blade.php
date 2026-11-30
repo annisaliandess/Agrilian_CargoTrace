@@ -4,7 +4,7 @@
     $isEn = app()->getLocale() === 'en';
 @endphp
 
-@section('title', $isEn ? 'Highland Export Operational Dashboard' : 'Dashboard Operasional Ekspor Highland')
+@section('title', $isEn ? 'Highland Multimodal Logistics Dashboard' : 'Dashboard Operasional Logistik Multimoda')
 
 @section('content')
 <div class="space-y-6">
@@ -30,7 +30,7 @@
 
                     <!-- Headline -->
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
-                        {{ $isEn ? 'Highland Agro-Export Visibility Cockpit' : 'Cockpit Visibilitas Logistik Ekspor Highland' }}
+                        {{ $isEn ? 'Highland Multimodal Agro-Logistics Cockpit' : 'Cockpit Visibilitas Logistik Multimoda Highland' }}
                     </h1>
                     <p class="text-xs sm:text-sm text-[#CFE1B9] mt-2 font-normal leading-relaxed max-w-xl drop-shadow-xs">
                         {{ $isEn ? 'Telemetry tracking system for Gayo Arabica coffee & fresh horticulture containers, cross-Sumatra mountain corridor weather radar, and international customs compliance.' : 'Sistem pemantauan telemetri kontainer kopi Arabika Gayo & hortikultura segar, radar cuaca koridor pegunungan lintas Sumatra, dan kepatuhan pabean internasional.' }}

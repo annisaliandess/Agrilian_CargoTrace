@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $isEn ? 'Multimodal Export Waybill' : 'Surat Jalan Ekspor Multimodal' }} - {{ $shipment->tracking_number }}</title>
+    <title>{{ $isEn ? 'Multimodal Cargo Waybill' : 'Surat Jalan Kargo Multimodal' }} - {{ $shipment->tracking_number }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
             </a>
             <span class="text-xs text-slate-400">|</span>
             <span class="text-xs font-semibold text-slate-600">
-                {{ $isEn ? 'Physical Multimodal Export Waybill Document' : 'Dokumen Fisik Surat Jalan Ekspor Multimodal' }}
+                {{ $isEn ? 'Physical Multimodal Cargo Waybill Document (Export & Import)' : 'Dokumen Fisik Surat Jalan Kargo Multimodal (Ekspor & Impor)' }}
             </span>
         </div>
         <div class="flex items-center gap-2">
@@ -72,7 +72,7 @@
                 <div>
                     <h1 class="text-xl font-black text-slate-900 tracking-tight leading-tight">AGRILIAN CARGOTRACE LOGISTICS</h1>
                     <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider font-mono">
-                        {{ $isEn ? 'Highland Agro-Export Multimodal Visibility Platform' : 'Platform Visibilitas Ekspor Agro Multimoda Dataran Tinggi' }}
+                        {{ $isEn ? 'Highland Agro Trade & Logistics Multimodal Visibility Platform' : 'Platform Visibilitas Logistik & Perdagangan Agro Multimoda Dataran Tinggi' }}
                     </div>
                     <div class="text-[10px] text-slate-500 mt-0.5">
                         {{ $isEn ? 'Central Hub: Jl. Takengon - Bireuen Km 4, Central Aceh • Belawan Port Terminal • Rotterdam Direct' : 'Hub Pusat: Jl. Takengon - Bireuen Km 4, Aceh Tengah • Terminal Pelabuhan Belawan • Rotterdam Langsung' }}
@@ -111,7 +111,7 @@
                     {{ $isEn ? 'Document Type:' : 'Jenis Dokumen:' }}
                 </span>
                 <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-tight">
-                    {{ $isEn ? 'MULTIMODAL EXPORT CONSIGNMENT WAYBILL' : 'SURAT JALAN PENGIRIMAN EKSPOR MULTIMODAL' }}
+                    {{ $isEn ? 'MULTIMODAL CARGO CONSIGNMENT WAYBILL (EXPORT & IMPORT)' : 'SURAT JALAN PENGIRIMAN KARGO MULTIMODAL (EKSPOR & IMPOR)' }}
                 </h2>
             </div>
             <div class="flex items-center gap-2 font-mono text-xs">
@@ -251,7 +251,7 @@
             </div>
             <div>
                 <span class="text-[10px] font-bold text-slate-500 uppercase font-mono block">
-                    {{ $isEn ? 'Export Foreign Exchange Valuation:' : 'Valuasi Devisa Ekspor:' }}
+                    {{ $isEn ? 'Cargo Valuation & Foreign Exchange:' : 'Valuasi Nilai Muatan & Devisa Valas:' }}
                 </span>
                 <span class="text-slate-900 font-mono font-bold block mt-0.5">
                     {{ $valuation['usd_formatted'] ?? '$ 138,000 USD' }} ({{ $valuation['eur_formatted'] ?? '€ 130,800 EUR' }})
@@ -299,7 +299,7 @@
 
         <!-- Footer Notice -->
         <div class="text-[9px] text-slate-400 font-mono text-center pt-2">
-            {{ $isEn ? 'This document is legally issued by AgriLian CargoTrace Multimodal Export Visibility System • Authenticity verification via:' : 'Dokumen ini diterbitkan secara sah oleh Sistem Visibilitas Ekspor AgriLian CargoTrace • Verifikasi keaslian dokumen via:' }} {{ url('/track/' . $shipment->tracking_number) }}
+            {{ $isEn ? 'This document is legally issued by AgriLian CargoTrace Multimodal Trade & Logistics Visibility System • Authenticity verification via:' : 'Dokumen ini diterbitkan secara sah oleh Sistem Visibilitas Perdagangan & Logistik AgriLian CargoTrace • Verifikasi keaslian dokumen via:' }} {{ url('/track/' . $shipment->tracking_number) }}
         </div>
     </div>
 

@@ -152,7 +152,7 @@
                                    class="px-2.5 py-1.5 rounded-xl bg-white text-slate-700 hover:text-[#1D2617] hover:bg-[#E7F5DC] border border-[#CFE1B9] text-xs font-semibold inline-block transition-all shadow-2xs active:scale-95">
                                     Radar
                                 </a>
-                                <a href="{{ route('shipments.print', $s->id) }}" target="_blank" title="{{ $isEn ? 'Print Official Export Waybill' : 'Cetak Surat Jalan Ekspor' }}" 
+                                <a href="{{ route('shipments.print', $s->id) }}" target="_blank" title="{{ $isEn ? 'Print Official Cargo Waybill' : 'Cetak Surat Jalan Kargo' }}" 
                                    class="px-2.5 py-1.5 rounded-xl bg-white text-slate-700 hover:text-[#1D2617] hover:bg-[#E7F5DC] border border-[#CFE1B9] text-xs font-semibold inline-flex items-center gap-1 transition-all shadow-2xs active:scale-95">
                                     <svg class="w-3.5 h-3.5 text-[#728156]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                                     <span>{{ $isEn ? 'Print' : 'Cetak' }}</span>

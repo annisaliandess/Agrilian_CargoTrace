@@ -266,7 +266,7 @@
                     </div>
                     <div class="min-w-0 pr-1">
                         <span class="text-xs font-extrabold text-white tracking-tight block leading-tight">AgriLian <span class="text-[#CFE1B9]">CargoTrace</span></span>
-                        <span class="text-[8px] font-semibold text-[#B6C99B] tracking-wider uppercase block font-mono">{{ app()->getLocale() === 'en' ? 'Highland Agro Visibility' : 'Visibilitas Ekspor Agro' }}</span>
+                        <span class="text-[8px] font-semibold text-[#B6C99B] tracking-wider uppercase block font-mono">{{ app()->getLocale() === 'en' ? 'Multimodal Cargo Logistics' : 'Logistik Multimoda Terpadu' }}</span>
                     </div>
                 </button>
 
@@ -284,7 +284,7 @@
                 <div>
                     <div class="px-3 text-[10px] font-bold uppercase tracking-widest text-[#B6C99B] mb-2 font-mono flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#728156]"></span>
-                        <span>{{ app()->getLocale() === 'en' ? 'Export Operations' : 'Operasional Ekspor' }}</span>
+                        <span>{{ app()->getLocale() === 'en' ? 'Cargo Operations' : 'Operasional Kargo' }}</span>
                     </div>
                     <nav class="space-y-1.5">
                         <!-- 1. Dasbor Radar -->
@@ -449,7 +449,7 @@
                                 <span class="text-xs sm:text-sm font-extrabold text-[#1D2617] tracking-tight block truncate">AgriLian <span class="text-[#728156]">CargoTrace</span></span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-[#728156] animate-pulse shrink-0"></span>
                             </div>
-                            <span class="block text-[8px] font-bold text-[#728156] uppercase tracking-wider font-mono hidden sm:block">{{ app()->getLocale() === 'en' ? 'Highland Agro Visibility' : 'Visibilitas Ekspor Agro' }}</span>
+                            <span class="block text-[8px] font-bold text-[#728156] uppercase tracking-wider font-mono hidden sm:block">{{ app()->getLocale() === 'en' ? 'Multimodal Cargo Logistics' : 'Logistik Multimoda Terpadu' }}</span>
                         </div>
                     </button>
 
@@ -614,7 +614,7 @@
                     <strong class="text-slate-800 font-semibold">AgriLian CargoTrace</strong> &bull; Takengon &bull; Bireuen &bull; Belawan &bull; Singapore &bull; Rotterdam
                 </div>
                 <div>
-                    &copy; 2026 AgriLian Logistics Systems &bull; <span class="text-slate-600 font-medium">{{ app()->getLocale() === 'en' ? 'Enterprise Multimodal Visibility' : 'Visibilitas Ekspor Multimoda Terpadu' }}</span>
+                    &copy; 2026 AgriLian Logistics Systems &bull; <span class="text-slate-600 font-medium">{{ app()->getLocale() === 'en' ? 'Enterprise Multimodal Visibility' : 'Visibilitas Logistik Multimoda Terpadu' }}</span>
                 </div>
             </footer>
         </div>
@@ -757,7 +757,7 @@
                         </div>
                         <div class="leading-tight pr-1 min-w-0">
                             <span class="text-xs sm:text-sm font-extrabold text-[#1D2617] tracking-tight block truncate">AgriLian <span class="text-[#728156]">CargoTrace</span></span>
-                            <span class="block text-[8px] font-bold text-[#728156] uppercase tracking-wider font-mono hidden sm:block">{{ app()->getLocale() === 'en' ? 'Highland Agro-Export Visibility' : 'Visibilitas Ekspor Agro Dataran Tinggi' }}</span>
+                            <span class="block text-[8px] font-bold text-[#728156] uppercase tracking-wider font-mono hidden sm:block">{{ app()->getLocale() === 'en' ? 'Multimodal Cargo Logistics' : 'Logistik Multimoda Terpadu' }}</span>
                         </div>
                     </a>
 
@@ -859,7 +859,7 @@
                     <span>{{ app()->getLocale() === 'en' ? 'Highland Gayo Agro Supply Chain to Global Ocean Ports' : 'Rantai Pasok Agro Dataran Tinggi Gayo ke Pasar Internasional' }}</span>
                 </div>
                 <div>
-                    &copy; 2026 AgriLian Logistics Systems &bull; <span class="text-slate-600 font-medium">{{ app()->getLocale() === 'en' ? 'Enterprise Multimodal Visibility' : 'Visibilitas Ekspor Multimoda Terpadu' }}</span>
+                    &copy; 2026 AgriLian Logistics Systems &bull; <span class="text-slate-600 font-medium">{{ app()->getLocale() === 'en' ? 'Enterprise Multimodal Visibility' : 'Visibilitas Logistik Multimoda Terpadu' }}</span>
                 </div>
             </div>
         </footer>
