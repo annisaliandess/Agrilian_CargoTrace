@@ -49,12 +49,13 @@ class AuthAndApiTest extends TestCase
             'role' => 'customer',
         ]);
 
-        $response->assertRedirect('/dashboard');
+        $response->assertRedirect('/login');
+        $response->assertSessionHas('success');
+        $response->assertSessionHas('registered_email', 'mitra@gayo.com');
         $this->assertDatabaseHas('users', [
             'email' => 'mitra@gayo.com',
             'role' => 'customer',
         ]);
-        $this->assertAuthenticated();
     }
 
     public function test_api_login_returns_sanctum_bearer_token(): void
@@ -167,7 +168,8 @@ class AuthAndApiTest extends TestCase
             'role' => 'operator', // Attacker trying to register as operator
         ]);
 
-        $response->assertRedirect('/dashboard');
+        $response->assertRedirect('/login');
+        $response->assertSessionHas('success');
         // Must be forced to customer role!
         $this->assertDatabaseHas('users', [
             'email' => 'hacker@agrilian.com',
