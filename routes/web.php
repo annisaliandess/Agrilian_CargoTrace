@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CarrierController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExceptionController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\UserController;
@@ -16,6 +18,7 @@ Route::get('/track/{tracking_number?}', [TrackingController::class, 'publicTrack
     ->name('track.public');
 
 Route::get('/commodities', [DashboardController::class, 'commodities'])->name('commodities.index');
+Route::get('/carriers', [CarrierController::class, 'index'])->name('carriers.index');
 
 // Language Switcher (ID & EN)
 Route::get('/lang/{locale}', function ($locale) {
@@ -52,6 +55,9 @@ Route::middleware('auth')->group(function () {
     // Exceptions
     Route::post('/shipments/{id}/exceptions', [ExceptionController::class, 'store'])->name('shipments.exceptions.store');
     Route::post('/exceptions/{id}/resolve', [ExceptionController::class, 'resolve'])->name('exceptions.resolve');
+
+    // Cargo Reports & Data Export Center
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 
     // Staff & User Management (Khusus Administrator)
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
