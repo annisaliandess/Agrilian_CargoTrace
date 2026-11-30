@@ -148,10 +148,10 @@ class DatabaseSeeder extends Seeder
         );
 
         // 3. Seed Multimodal Carriers
-        $carrierLiandes = Carrier::firstOrCreate(
+        $carrierAgrilian = Carrier::firstOrCreate(
             ['code' => 'AGLN'],
             [
-                'name' => 'AgriLian Highland Fleet Logistics',
+                'name' => 'AgriLian Logistics',
                 'transport_mode' => 'TRUCK',
                 'contact_email' => 'dispatch@agrilian.id',
                 'phone' => '+62-643-22891',
@@ -471,7 +471,7 @@ class DatabaseSeeder extends Seeder
             ['tracking_number' => 'AGLN-2026-GY004'],
             [
                 'customer_id' => $customerKoperasi->id,
-                'carrier_id' => $carrierLiandes->id,
+                'carrier_id' => $carrierAgrilian->id,
                 'origin_id' => $locTakengon->id,
                 'destination_id' => $locBelawan->id,
                 'cargo_type' => 'Gayo Natural Honey Process Specialty Arabica (Lot #GY-HNY04)',
@@ -519,7 +519,7 @@ class DatabaseSeeder extends Seeder
             ['tracking_number' => 'AGLN-2026-GY005'],
             [
                 'customer_id' => $customerSingapore->id,
-                'carrier_id' => $carrierLiandes->id,
+                'carrier_id' => $carrierAgrilian->id,
                 'origin_id' => $locTakengon->id,
                 'destination_id' => $locSingapore->id,
                 'cargo_type' => 'Highland Fresh Passion Fruit (Markisa) & Tamarillo (Terong Belanda)',
