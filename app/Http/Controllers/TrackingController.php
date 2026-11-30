@@ -30,12 +30,12 @@ class TrackingController extends Controller
         $weather = null;
         $valuation = null;
 
-        // Authentication enforcement when checking resi
+        // Authentication enforcement when checking resi (Security & Anti-Bot Protection)
         if ($query && !Auth::check() && !$request->wantsJson() && !$request->is('api/*') && !app()->runningUnitTests()) {
             session(['url.intended' => route('track.public', ['tracking_number' => $query])]);
             $msg = app()->getLocale() === 'en'
-                ? 'Please log in to your account first to access this cargo tracking detail.'
-                : 'Silakan masuk ke akun Anda terlebih dahulu untuk mengakses rincian pelacakan kargo ini.';
+                ? 'For cargo data confidentiality and anti-bot verification, please sign in to your account first to track this shipment.'
+                : 'Demi keamanan data pengiriman & verifikasi sistem (anti-bot), silakan masuk ke akun Anda terlebih dahulu untuk melihat rincian dan posisi barang.';
             return redirect()->route('login')->with('warning', $msg);
         }
 

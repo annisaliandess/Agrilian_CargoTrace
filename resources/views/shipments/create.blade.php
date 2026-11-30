@@ -38,17 +38,11 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label class="block text-xs font-bold text-[#1D2617]">{{ $isEn ? 'Buyer / Consignee *' : 'Pembeli / Penerima (Consignee) *' }}</label>
-                        <button type="button" onclick="openQuickCustomerModal()" class="text-[11px] font-bold text-[#728156] hover:text-[#051F20] flex items-center gap-1 transition-colors cursor-pointer" title="{{ $isEn ? 'Quick add a new customer / consignee' : 'Tambah cepat pembeli / mitra baru' }}">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                            <span>{{ $isEn ? '+ Quick Add Partner' : '+ Tambah Mitra/Customer' }}</span>
-                        </button>
-                    </div>
+                    <label class="block text-xs font-bold text-[#1D2617] mb-1.5">{{ $isEn ? 'Buyer / Consignee Partner (Registered Customer) *' : 'Pembeli / Penerima (Customer Terdaftar) *' }}</label>
                     <div class="space-y-1.5">
                         <div class="relative">
                             <input type="text" id="customer_search_input" 
-                                   placeholder="{{ $isEn ? '🔍 Type name or email to search...' : '🔍 Ketik nama atau email untuk mencari...' }}" 
+                                   placeholder="{{ $isEn ? '🔍 Type name or email to search...' : '🔍 Ketik nama atau email untuk mencari mitra...' }}" 
                                    class="w-full px-3.5 py-2 rounded-xl border border-stone-200 text-xs bg-slate-50 font-medium focus:bg-white focus:ring-2 focus:ring-[#728156] focus:border-[#728156] focus:outline-none transition-all shadow-2xs">
                         </div>
                         <select name="customer_id" id="customer_select" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs bg-white font-medium focus:ring-2 focus:ring-[#728156] focus:border-[#728156] focus:outline-none transition-all shadow-2xs">
@@ -195,48 +189,6 @@
     </form>
 </div>
 
-<!-- Modal Pop-up: Tambah Cepat Mitra / Customer Baru -->
-<div id="quickCustomerModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full border border-stone-200 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between border-b border-stone-100 pb-3">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-[#E7F5DC] flex items-center justify-center text-[#728156]">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
-                </div>
-                <div>
-                    <h3 class="text-sm font-extrabold text-[#1D2617]">{{ $isEn ? 'Quick Register New Partner' : 'Tambah Cepat Mitra / Customer' }}</h3>
-                    <p class="text-[11px] text-stone-500">{{ $isEn ? 'Instantly creates buyer / consignee account' : 'Daftarkan pembeli / penerima langsung di tempat' }}</p>
-                </div>
-            </div>
-            <button type="button" onclick="closeQuickCustomerModal()" class="text-stone-400 hover:text-stone-700 text-xl font-bold p-1 cursor-pointer">&times;</button>
-        </div>
-
-        <div id="quickCustError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs"></div>
-        <div id="quickCustSuccess" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"></div>
-
-        <form id="quickCustForm" onsubmit="submitQuickCustomer(event)" class="space-y-3.5 text-xs">
-            <div>
-                <label class="block font-bold text-stone-700 mb-1">{{ $isEn ? 'Company / Partner Name *' : 'Nama Perusahaan / Mitra Pembeli *' }}</label>
-                <input type="text" id="quick_cust_name" required placeholder="{{ $isEn ? 'e.g. PT Kopi Sejahtera Nusantara' : 'Misal: PT Kopi Sejahtera Nusantara' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-medium focus:ring-2 focus:ring-[#728156] focus:outline-none">
-            </div>
-            <div>
-                <label class="block font-bold text-stone-700 mb-1">{{ $isEn ? 'Active Email Address *' : 'Alamat Email Aktif *' }}</label>
-                <input type="email" id="quick_cust_email" required placeholder="{{ $isEn ? 'e.g. partner@example.com' : 'Misal: buyer.global@gmail.com' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 font-medium focus:ring-2 focus:ring-[#728156] focus:outline-none">
-                <p class="text-[10px] text-stone-400 mt-1">{{ $isEn ? 'Default initial password: password123' : 'Kata sandi awal otomatis: password123' }}</p>
-            </div>
-
-            <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
-                <button type="button" onclick="closeQuickCustomerModal()" class="px-4 py-2 rounded-xl border border-stone-300 font-bold text-stone-600 hover:bg-stone-50 cursor-pointer">
-                    {{ $isEn ? 'Cancel' : 'Batal' }}
-                </button>
-                <button type="submit" id="quickCustBtn" class="px-5 py-2 rounded-xl bg-[#728156] hover:bg-[#051F20] text-white font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
-                    <span>{{ $isEn ? 'Save & Select Partner' : 'Simpan & Pilih Mitra' }}</span>
-                </button>
-            </div>
-        </form>
-    </div>
-</div>
-
 <script>
     // Searchable Customer Dropdown Filter
     const searchInput = document.getElementById('customer_search_input');
@@ -260,83 +212,6 @@
                 customerSelect.selectedIndex = 1;
             }
         });
-    }
-
-    // Quick Customer Modal
-    function openQuickCustomerModal() {
-        document.getElementById('quickCustError').classList.add('hidden');
-        document.getElementById('quickCustSuccess').classList.add('hidden');
-        document.getElementById('quickCustForm').reset();
-        document.getElementById('quickCustomerModal').classList.remove('hidden');
-        setTimeout(() => document.getElementById('quick_cust_name').focus(), 100);
-    }
-
-    function closeQuickCustomerModal() {
-        document.getElementById('quickCustomerModal').classList.add('hidden');
-    }
-
-    async function submitQuickCustomer(e) {
-        e.preventDefault();
-        const btn = document.getElementById('quickCustBtn');
-        const errBox = document.getElementById('quickCustError');
-        const name = document.getElementById('quick_cust_name').value.trim();
-        const email = document.getElementById('quick_cust_email').value.trim();
-
-        errBox.classList.add('hidden');
-        btn.disabled = true;
-        btn.innerHTML = '<span>Menyimpan...</span>';
-
-        try {
-            const res = await fetch("{{ route('shipments.quickCustomer') }}", {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('input[name=_token]').value,
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({ name, email })
-            });
-
-            const data = await res.json();
-
-            if (!res.ok) {
-                let errMsg = data.message || 'Gagal mendaftarkan mitra baru.';
-                if (data.errors) {
-                    errMsg = Object.values(data.errors).flat().join('<br>');
-                }
-                errBox.innerHTML = errMsg;
-                errBox.classList.remove('hidden');
-                btn.disabled = false;
-                btn.innerHTML = '<span>{{ $isEn ? "Save & Select Partner" : "Simpan & Pilih Mitra" }}</span>';
-                return;
-            }
-
-            // Successfully created: add to select option and select it!
-            const newOpt = document.createElement('option');
-            newOpt.value = data.user.id;
-            newOpt.textContent = `${data.user.name} (${data.user.email})`;
-            newOpt.selected = true;
-
-            customerSelect.appendChild(newOpt);
-            originalOptions.push(newOpt.cloneNode(true));
-            customerSelect.value = data.user.id;
-
-            if (searchInput) {
-                searchInput.value = data.user.name;
-            }
-
-            closeQuickCustomerModal();
-
-            // Friendly toast alert
-            alert("✓ " + (data.message || 'Mitra baru berhasil didaftarkan dan langsung terpilih!'));
-
-        } catch (err) {
-            errBox.textContent = 'Terjadi kesalahan jaringan atau server.';
-            errBox.classList.remove('hidden');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = '<span>{{ $isEn ? "Save & Select Partner" : "Simpan & Pilih Mitra" }}</span>';
-        }
     }
 
     // Dynamic Multi-Item Rows
