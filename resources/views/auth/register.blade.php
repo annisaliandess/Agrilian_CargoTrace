@@ -74,15 +74,25 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="role" class="block text-xs font-bold text-[#1D2617] mb-1.5">
-                        {{ $isEn ? 'Account Category / Role' : 'Peran / Kategori Akun' }}
-                    </label>
-                    <select id="role" name="role" required
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-[#CFE1B9] text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#728156] focus:border-transparent transition-all bg-white shadow-2xs">
-                        <option value="customer" selected>{{ $isEn ? 'Consignor / Commodity Shipper / Buyer' : 'Pengirim Barang / Pelanggan Kargo' }}</option>
-                        <option value="operator">{{ $isEn ? 'Logistics Operations Staff' : 'Staf Operasional Logistik' }}</option>
-                    </select>
+                <!-- Peran Akun Otomatis: Mitra Pengirim / Pembeli Kargo (Customer) -->
+                <input type="hidden" name="role" value="customer">
+                <div class="p-3 rounded-xl bg-[#E7F5DC]/60 border border-[#CFE1B9] flex items-start gap-2.5">
+                    <div class="p-1.5 rounded-lg bg-[#728156] text-white shrink-0 mt-0.5 shadow-2xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </div>
+                    <div class="text-[11px] leading-relaxed">
+                        <div class="font-bold text-[#1D2617] flex items-center gap-1.5">
+                            <span>{{ $isEn ? 'Account Category:' : 'Kategori Akun:' }}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-[#728156]/20 text-[#235347] font-bold text-[10px] uppercase font-mono tracking-wider">Customer / Mitra Kargo</span>
+                        </div>
+                        <p class="text-slate-600 mt-0.5">
+                            {{ $isEn ? 'Public registration is dedicated for Commodity Shippers & International Buyers.' : 'Pendaftaran publik diperuntukkan bagi Mitra Pengirim Komoditas & Pembeli Ekspor.' }}
+                        </p>
+                        <p class="text-[10px] text-slate-500 font-medium mt-1 flex items-center gap-1">
+                            <svg class="w-3 h-3 text-[#728156] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <span>{{ $isEn ? 'Internal staff accounts are officially issued by System Administrators.' : 'Akun staf operasional diterbitkan resmi oleh Administrator sistem.' }}</span>
+                        </p>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -90,18 +100,52 @@
                         <label for="password" class="block text-xs font-bold text-[#1D2617] mb-1.5">
                             {{ $isEn ? 'Password' : 'Kata Sandi' }}
                         </label>
-                        <input type="password" id="password" name="password" 
-                               placeholder="Minimal 8 karakter" required
-                               class="w-full px-3.5 py-2.5 rounded-xl border border-[#CFE1B9] text-xs font-mono font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#728156] focus:border-transparent transition-all shadow-2xs bg-white">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            </div>
+                            <input type="password" id="password" name="password" 
+                                   placeholder="Minimal 8 karakter" required
+                                   class="w-full pl-9 pr-9 py-2.5 rounded-xl border border-[#CFE1B9] text-xs font-mono font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#728156] focus:border-transparent transition-all shadow-2xs bg-white">
+                            
+                            <!-- Tombol Buka/Tutup Mata -->
+                            <button type="button" onclick="toggleVisibility('password', 'eye-open-pwd', 'eye-closed-pwd')" title="{{ $isEn ? 'Show / hide password' : 'Buka / Tutup kata sandi' }}"
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer transition-colors focus:outline-none">
+                                <svg id="eye-open-pwd" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                <svg id="eye-closed-pwd" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div>
                         <label for="password_confirmation" class="block text-xs font-bold text-[#1D2617] mb-1.5">
                             {{ $isEn ? 'Confirm Password' : 'Ulangi Kata Sandi' }}
                         </label>
-                        <input type="password" id="password_confirmation" name="password_confirmation" 
-                               placeholder="Ketik ulang sandi" required
-                               class="w-full px-3.5 py-2.5 rounded-xl border border-[#CFE1B9] text-xs font-mono font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#728156] focus:border-transparent transition-all shadow-2xs bg-white">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            </div>
+                            <input type="password" id="password_confirmation" name="password_confirmation" 
+                                   placeholder="Ketik ulang sandi" required
+                                   class="w-full pl-9 pr-9 py-2.5 rounded-xl border border-[#CFE1B9] text-xs font-mono font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#728156] focus:border-transparent transition-all shadow-2xs bg-white">
+                            
+                            <!-- Tombol Buka/Tutup Mata -->
+                            <button type="button" onclick="toggleVisibility('password_confirmation', 'eye-open-conf', 'eye-closed-conf')" title="{{ $isEn ? 'Show / hide password' : 'Buka / Tutup kata sandi' }}"
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer transition-colors focus:outline-none">
+                                <svg id="eye-open-conf" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                <svg id="eye-closed-conf" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -125,4 +169,23 @@
 
     </div>
 </div>
+
+<script>
+    function toggleVisibility(inputId, openIconId, closedIconId) {
+        const input = document.getElementById(inputId);
+        const openIcon = document.getElementById(openIconId);
+        const closedIcon = document.getElementById(closedIconId);
+        if (!input) return;
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            if (openIcon) openIcon.classList.add('hidden');
+            if (closedIcon) closedIcon.classList.remove('hidden');
+        } else {
+            input.type = 'password';
+            if (openIcon) openIcon.classList.remove('hidden');
+            if (closedIcon) closedIcon.classList.add('hidden');
+        }
+    }
+</script>
 @endsection

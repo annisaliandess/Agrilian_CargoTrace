@@ -362,6 +362,27 @@
                             </div>
                             <span>{{ app()->getLocale() === 'en' ? 'Reports' : 'Laporan & Ekspor' }}</span>
                         </a>
+
+                        <!-- 8. Khusus Administrator: Manajemen Staf & Otorisasi -->
+                        @if(auth()->user()->isAdmin())
+                            <div class="pt-3 mt-2 border-t border-white/10">
+                                <div class="px-3 text-[10px] font-bold uppercase tracking-widest text-[#B6C99B] mb-2 font-mono flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                    <span>{{ app()->getLocale() === 'en' ? 'Administration' : 'Administrasi Sistem' }}</span>
+                                </div>
+                                <a href="{{ route('users.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all group {{ request()->routeIs('users.index') ? 'bg-gradient-to-r from-[#728156] to-[#5F6D46] text-white shadow-md shadow-black/20 border border-[#88976C]/60 font-bold' : 'text-[#CFE1B9] hover:text-white hover:bg-white/10' }}">
+                                    <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 {{ request()->routeIs('users.index') ? 'bg-white/20 text-white' : 'bg-white/5 text-[#CFE1B9] group-hover:bg-white/10 group-hover:text-white' }} transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                    </div>
+                                    <span class="flex-1">{{ app()->getLocale() === 'en' ? 'Staff Management' : 'Manajemen Staf' }}</span>
+                                    @if(request()->routeIs('users.index'))
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#E7F5DC] ml-auto animate-pulse"></span>
+                                    @else
+                                        <span class="text-[9px] font-mono font-bold bg-purple-500/30 text-purple-200 px-1.5 py-0.5 rounded-md border border-purple-400/40">Admin</span>
+                                    @endif
+                                </a>
+                            </div>
+                        @endif
                     </nav>
                 </div>
             </div>
