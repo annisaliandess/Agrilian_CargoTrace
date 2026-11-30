@@ -477,13 +477,35 @@
         const currentLat = {{ $shipment->currentLocation->latitude ?? $shipment->origin->latitude }};
         const currentLon = {{ $shipment->currentLocation->longitude ?? $shipment->origin->longitude }};
 
-        const map = L.map('shipment-map').setView([currentLat, currentLon], 5);
+        const map = L.map('shipment-map', {
+            gestureHandling: true,
+            gestureHandlingOptions: {
+                text: {
+                    touch: "Gunakan 2 jari untuk menggeser peta",
+                    scroll: "Tahan Ctrl + Scroll untuk zoom peta",
+                    scrollMac: "Tahan \u2318 + Scroll untuk zoom peta"
+                }
+            }
+        }).setView([currentLat, currentLon], 5);
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        // 1. HD Vector Tiles (CartoDB Voyager Retina HD @2x: Warna Laut Biru Segar & Kontur Tajam)
+        const hdVoyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
             maxZoom: 19,
-            subdomains: ['a', 'b', 'c'],
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            subdomains: 'abcd',
+            attribution: '&copy; <a href="https://carto.com/">CARTO</a> &bull; OpenStreetMap'
         }).addTo(map);
+
+        // 2. HD Satellite Tiles (Esri World Imagery: Foto Satelit Asli Beresolusi Tinggi)
+        const hdSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 18,
+            attribution: '&copy; Esri World Imagery'
+        });
+
+        // Kontrol Layer Switcher (Bisa ganti antara Peta HD dan Foto Satelit Asli)
+        L.control.layers({
+            "🗺️ Peta HD (Voyager)": hdVoyager,
+            "🛰️ Satelit Asli (Esri HD)": hdSatellite
+        }, null, { position: 'topright' }).addTo(map);
 
         L.marker([originLat, originLon]).addTo(map)
             .bindPopup("<b>{{ $isEn ? 'Commodity Origin:' : 'Asal Komoditas:' }}</b><br>{{ $shipment->origin->name }}<br>{{ $shipment->origin->city }} [{{ $shipment->origin->code }}]");
@@ -519,6 +541,21 @@
             [destLat, destLon]
         ]);
         map.fitBounds(bounds, { padding: [40, 40] });
+
+        // Tombol Cepat: Fokus / Pas Rute
+        const fitButton = L.control({ position: 'bottomleft' });
+        fitButton.onAdd = function() {
+            const div = L.DomUtil.create('div', 'leaflet-bar');
+            div.innerHTML = `<button type="button" title="Pas Rute" style="background:#0B2B26; color:#E7F5DC; border:1px solid #728156; padding:6px 12px; font-weight:700; font-size:11px; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.3);">
+                <svg style="width:14px; height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                <span>${@json($isEn ? 'Fit Route' : 'Fokus Rute')}</span>
+            </button>`;
+            div.onclick = function() {
+                map.fitBounds(bounds, { padding: [40, 40] });
+            };
+            return div;
+        };
+        fitButton.addTo(map);
     });
 
     // Dynamic Live Weather Refresh via AJAX

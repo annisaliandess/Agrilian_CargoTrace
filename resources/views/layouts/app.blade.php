@@ -18,6 +18,8 @@
 
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet Gesture Handling CSS (Ctrl+Scroll on Desktop & 2-Fingers on Mobile) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css" type="text/css">
 
     <!-- Tailwind CSS (Instant CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -88,6 +90,8 @@
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Leaflet Gesture Handling JS -->
+    <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
 
     <!-- Chart.js for High-Precision Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -95,6 +99,25 @@
     <style>
         .leaflet-container {
             font-family: inherit;
+        }
+        /* Sleek Glassmorphism Warning Overlay for Gesture Handling */
+        .leaflet-gesture-handling-touch-warning,
+        .leaflet-gesture-handling-scroll-warning {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            background: rgba(5, 31, 32, 0.88) !important;
+            color: #E7F5DC !important;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            border-radius: 1rem !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+            border: 1px solid rgba(114, 129, 86, 0.4) !important;
+            padding: 1.25rem 2rem !important;
+            text-align: center !important;
         }
         /* Bulletproof SVG safety */
         svg {
