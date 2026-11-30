@@ -111,6 +111,13 @@
                         </div>
                     </div>
 
+                    @if (session('success'))
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-800 flex items-start gap-2 mb-2.5 shadow-2xs">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span class="text-[11px] font-semibold leading-relaxed">{{ session('success') }}</span>
+                        </div>
+                    @endif
+
                     @if ($errors->any())
                         <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2 mb-2.5">
                             <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -129,8 +136,8 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 </div>
-                                <input type="email" id="email" name="email" value="{{ old('email', 'admin@agrilian.com') }}" 
-                                       placeholder="nama@email.com" required autofocus
+                                <input type="email" id="email" name="email" value="{{ old('email', session('registered_email', 'admin@agrilian.com')) }}" 
+                                       placeholder="nama@email.com" required {{ session('registered_email') ? '' : 'autofocus' }}
                                        class="w-full pl-8 pr-3 py-2 rounded-xl border border-[#CFE1B9] text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#728156] focus:border-transparent transition-all shadow-2xs bg-white">
                             </div>
                         </div>
@@ -143,8 +150,8 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                                 </div>
-                                <input type="password" id="password" name="password" value="password123" 
-                                       placeholder="{{ $isEn ? 'enter your password...' : 'masukkan kata sandi...' }}" required
+                                <input type="password" id="password" name="password" value="{{ session('registered_email') ? '' : 'password123' }}" 
+                                       placeholder="{{ $isEn ? 'enter your password...' : 'masukkan kata sandi...' }}" required {{ session('registered_email') ? 'autofocus' : '' }}
                                        class="w-full pl-8 pr-8 py-2 rounded-xl border border-[#CFE1B9] text-xs font-mono font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#728156] focus:border-transparent transition-all shadow-2xs bg-white">
                                 
                                 <!-- Toggle Password Visibility -->

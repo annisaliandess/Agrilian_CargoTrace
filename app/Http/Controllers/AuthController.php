@@ -72,10 +72,13 @@ class AuthController extends Controller
             'role' => 'customer',
         ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
+        $msg = app()->getLocale() === 'en'
+            ? 'Partner account registration successful! Please sign in with your credentials.'
+            : 'Pendaftaran akun mitra berhasil! Silakan masuk menggunakan kata sandi Anda.';
 
-        return redirect()->route('dashboard')->with('success', 'Selamat datang di AgriLian, akun mitra Anda berhasil didaftarkan!');
+        return redirect()->route('login')
+            ->with('success', $msg)
+            ->with('registered_email', $user->email);
     }
 
     /**
