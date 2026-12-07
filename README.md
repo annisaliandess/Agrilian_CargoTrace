@@ -125,7 +125,7 @@ php artisan test
 
 The database consists of 9 core tables designed with strict referential integrity, foreign key constraints, and cascading rules matching the UAS brief specifications:
 
-![Entity Relationship Diagram](docs/erd_diagram.png)
+![Entity Relationship Diagram](docs/erd%20agrilian.drawio.png)
 
 ### Core Entities & Cardinality
 1. **`users` ➔ `shipments` (1:N)**: Consignees/customers place and track multiple shipments.
