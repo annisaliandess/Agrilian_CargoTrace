@@ -61,7 +61,7 @@ Instead of fat controllers, business logic is decoupled into dedicated services:
 
 ## 🔑 Default Demo Accounts
 
-For evaluation and testing convenience, the login page features a **One-Click Demo Switcher**:
+For evaluation and testing convenience, use the following test accounts to sign in:
 
 | Role | Name | Email | Password |
 | :--- | :--- | :--- | :--- |
