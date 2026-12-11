@@ -14,7 +14,7 @@ class WeatherService
 
     public function __construct()
     {
-        $this->apiKey = config('services.openweather.key', '2d42f08cfd74d9c7b2212012feefac6a');
+        $this->apiKey = config('services.openweather.key');
     }
 
     /**

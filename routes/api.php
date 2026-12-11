@@ -33,7 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/shipments/{id}/exceptions', [ExceptionController::class, 'store']);
     Route::post('/exceptions/{id}/resolve', [ExceptionController::class, 'resolve']);
 
-    // Master Data Resources (Sesuai Slide 12)
+    // Master Data Resources
     Route::get('/carriers', function () {
         return response()->json([
             'success' => true,
